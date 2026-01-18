@@ -1,0 +1,9 @@
+---
+source: tests/parser_test.rs
+expression: result.code
+---
+<><template>
+  <div>a {b} c</div>
+</template>
+
+<script lang="ts" setup>{() => {}}</script></>;

@@ -488,7 +488,7 @@ impl<'a> VueOxcParser<'a> {
 
   fn parse_text(&self, text: TextNode<'a>) -> JSXChild<'a> {
     let ast = self.ast;
-    let raw = ast.atom(text.text[0].raw);
+    let raw = ast.atom(&text.text.iter().map(|t| t.raw).collect::<String>());
     ast.jsx_child_text(text.location.span(), raw, Some(raw))
   }
 

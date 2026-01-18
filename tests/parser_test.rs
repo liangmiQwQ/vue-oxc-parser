@@ -22,6 +22,22 @@ fn parser_test() {
 }
 
 #[test]
+fn complex_text() {
+  let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+  path.push("tests/fixtures/text.vue");
+  let source = fs::read_to_string(path).unwrap();
+  let allocator = Allocator::new();
+  let program = VueOxcParser::new(&allocator, &source).parse().program;
+  let result = oxc_codegen::Codegen::new()
+    .with_options(CodegenOptions {
+      comments: CommentOptions::default(),
+      ..Default::default()
+    })
+    .build(&program);
+  assert_snapshot!(result.code);
+}
+
+#[test]
 fn parser_semantic_test() {
   let allocator = Allocator::new();
   let program = VueOxcParser::new(
